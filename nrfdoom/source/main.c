@@ -47,7 +47,7 @@
 
 #include "n_uart.h"
 #include "n_spi.h"
-#include "n_frame_uart.h"
+#include "n_frame_spi.h"
 #include "n_qspi.h"
 #include "n_fs.h"
 #include "n_buttons.h"
@@ -139,7 +139,7 @@ int main(void)
     clock_initialization();
 
     N_uart_init();
-    N_frame_uart_init();
+    N_frame_spi_init();
 
     printf("\n\n");
     printf("----------------------------------\n");

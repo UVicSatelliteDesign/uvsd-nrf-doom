@@ -42,7 +42,7 @@
 #include "n_buttons.h"
 #include "n_display.h"
 #include "n_uart.h"
-#include "n_frame_uart.h"
+#include "n_frame_spi.h"
 #include "n_rjoy.h"
 #include "doom/st_stuff.h"
 
@@ -351,7 +351,7 @@ void I_FinishUpdate (void)
         if (++frame_uart_counter >= FRAME_UART_SKIP)
         {
             frame_uart_counter = 0;
-            N_frame_uart_send_frame((uint8_t*)I_VideoBuffer, SCREENWIDTH, SCREENHEIGHT, (uint8_t)ST_GetPaletteIndex());
+            N_frame_spi_send_frame((uint8_t*)I_VideoBuffer, SCREENWIDTH, SCREENHEIGHT, (uint8_t)ST_GetPaletteIndex());
         }
     }
 
