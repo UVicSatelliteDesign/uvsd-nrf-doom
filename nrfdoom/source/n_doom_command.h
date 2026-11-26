@@ -52,6 +52,6 @@ bool handle_play_doom(uint8_t batch_num);
 
 bool reset_doom_buffer(uint8_t batch_num);
 
-bool reset_doom_game(uint8_t batch_num);
+bool reset_doom_game();
 
 #endif
