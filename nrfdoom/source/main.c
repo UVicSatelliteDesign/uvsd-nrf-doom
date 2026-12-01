@@ -139,13 +139,12 @@ int main(void)
     clock_initialization();
 
     N_uart_init();
-    N_frame_spi_init();
-
     printf("\n\n");
     printf("----------------------------------\n");
     printf("UART Initialized\n");
     printf("---------------------------------\n");
-    printf("Boot: frame stream UART ready (1 Mbaud)\n");
+    printf("Boot: frame stream SPI ready\n");
+    N_frame_spi_init();
 
     NRF_CACHE_S->ENABLE = 1;
 
