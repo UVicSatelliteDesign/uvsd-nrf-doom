@@ -11,13 +11,12 @@ $(OUTPUT_DIRECTORY)/doom_nrf53p3.out: \
 
 SRC_FILES =
 INC_FOLDERS =
-
+#$(PROJ_DIR)/n_spi.c 
 # Source files common to all targets
 SRC_FILES += \
 	$(PROJ_DIR)/main.c \
 	$(PROJ_DIR)/retarget.c \
 	$(PROJ_DIR)/ring_buffer.c \
-	$(PROJ_DIR)/n_spi.c \
 	$(PROJ_DIR)/n_uart.c \
 	$(PROJ_DIR)/n_frame_spi.c \
 	$(PROJ_DIR)/n_qspi.c \

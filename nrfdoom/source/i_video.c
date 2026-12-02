@@ -306,6 +306,7 @@ void I_WriteDisplayList(uint32_t pal_loc, uint32_t display_loc)
 //
 void I_FinishUpdate (void)
 {
+    printf("I_FinishUpdate#################################\n");
     static int lasttic;
     int tics;
     int i;

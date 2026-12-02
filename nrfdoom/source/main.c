@@ -46,7 +46,7 @@
 #include "n_display.h"
 
 #include "n_uart.h"
-#include "n_spi.h"
+// #include "n_spi.h"
 #include "n_frame_spi.h"
 #include "n_qspi.h"
 #include "n_fs.h"
@@ -145,7 +145,8 @@ int main(void)
     printf("---------------------------------\n");
     printf("Boot: frame stream SPI ready\n");
     N_frame_spi_init();
-
+    N_frame_spi_send_frame((uint8_t*)"Hello World", 11, 1, 0);
+   
     NRF_CACHE_S->ENABLE = 1;
 
     printf("Boot: waking network core\n");

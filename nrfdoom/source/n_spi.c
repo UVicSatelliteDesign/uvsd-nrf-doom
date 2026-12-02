@@ -10,7 +10,7 @@ static uint8_t tx_buffer[TX_BUF_LENGTH] = {0};
 static uint8_t rx_buffer[RX_BUF_LENGTH] = {0};
 static ring_buffer_t tx_ring_buf;
 static ring_buffer_t rx_ring_buf;
-static const nrfx_spis_t nrfx_spi = NRFX_SPIS_INSTANCE(1);
+static const nrfx_spis_t nrfx_spi = NRFX_SPIS_INSTANCE(0);
 
 void spi_event_handler(nrfx_spis_evt_t const *p_event, void *p_context) {
     // SPI transaction event. SPI transaction has been completed.
