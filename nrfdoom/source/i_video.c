@@ -16,10 +16,9 @@
 //	DOOM graphics stuff for NRF.
 //
 
-
 // NRFD-EXCLUDE: #include "icon.c"
 
-#include <string.h> 
+#include <string.h>
 
 #include "doom_config.h"
 #include "d_loop.h"
@@ -49,7 +48,6 @@
 #include "FT810.h"
 
 static uint32_t pixel_format;
-
 
 // display has been set up?
 
@@ -124,11 +122,11 @@ const int usemouse = 1;
 
 // The screen buffer; this is modified to draw things to the screen
 
-pixel_t *I_VideoBuffer; //[320*200];
+pixel_t *I_VideoBuffer;     //[320*200];
 pixel_t *I_VideoBackBuffer; //[320*200];
-pixel_t I_VideoBuffers[2][320*200];
+pixel_t I_VideoBuffers[2][320 * 200];
 
-uint8_t  display_pal[DISPLAY_PALETTE_SIZE];
+uint8_t display_pal[DISPLAY_PALETTE_SIZE];
 
 static int current_dl;
 
@@ -145,7 +143,7 @@ const boolean screensaver_mode = false;
 
 const boolean screenvisible = true;
 
-// If true, we display dots at the bottom of the screen to 
+// If true, we display dots at the bottom of the screen to
 // indicate FPS.
 
 const boolean display_fps_dots = false;
@@ -165,14 +163,13 @@ unsigned int joywait = 0;
 void PrintVBuffer(void)
 {
     // pixel_t *vb = I_VideoBuffer;
-    // printf("%.2X %.2X %.2X %2X %.2X %.2X %.2X %2X\n", 
+    // printf("%.2X %.2X %.2X %2X %.2X %.2X %.2X %2X\n",
     //     vb[0], vb[1], vb[2], vb[3],
-    //     vb[4], vb[5], vb[6], vb[7]); 
-    // printf("%.2X %.2X %.2X %2X %.2X %.2X %.2X %2X\n", 
+    //     vb[4], vb[5], vb[6], vb[7]);
+    // printf("%.2X %.2X %.2X %2X %.2X %.2X %.2X %2X\n",
     //     vb[1*SCREENWIDTH+0], vb[1*SCREENWIDTH+1], vb[1*SCREENWIDTH+2], vb[1*SCREENWIDTH+3],
-    //     vb[1*SCREENWIDTH+4], vb[1*SCREENWIDTH+5], vb[1*SCREENWIDTH+6], vb[1*SCREENWIDTH+7]); 
+    //     vb[1*SCREENWIDTH+4], vb[1*SCREENWIDTH+5], vb[1*SCREENWIDTH+6], vb[1*SCREENWIDTH+7]);
 }
-
 
 // Set the variable controlling FPS dots.
 
@@ -180,7 +177,6 @@ void I_DisplayFPSDots(boolean dots_on)
 {
     // display_fps_dots = dots_on;
 }
-
 
 void I_ShutdownGraphics(void)
 {
@@ -190,19 +186,17 @@ void I_ShutdownGraphics(void)
     }
 }
 
-
-
 //
 // I_StartFrame
 //
-void I_StartFrame (void)
+void I_StartFrame(void)
 {
     // N_display_spi_transfer_finish();
 }
 
 static void I_ToggleFullScreen(void)
 {
-    //NRFD-EXCLUDE
+    // NRFD-EXCLUDE
 }
 
 void I_GenerateEvents(void)
@@ -228,7 +222,7 @@ void I_GenerateEvents(void)
 //
 // I_StartTic
 //
-void I_StartTic (void)
+void I_StartTic(void)
 {
     N_ldbg("NRFD-TODO: I_StartTic\n");
     if (!initialized)
@@ -237,14 +231,12 @@ void I_StartTic (void)
     }
 
     I_GenerateEvents();
-
 }
-
 
 //
 // I_UpdateNoBlit
 //
-void I_UpdateNoBlit (void)
+void I_UpdateNoBlit(void)
 {
     // what is this?
 }
@@ -254,44 +246,44 @@ void I_WriteDisplayList(uint32_t pal_loc, uint32_t display_loc)
     dl_start();
 
     dl(FT810_CLEAR_COLOR_RGB(0x00, 0x00, 0x00));
-    dl(FT810_CLEAR(1,1,1));  // Clear color, stencil, tag
+    dl(FT810_CLEAR(1, 1, 1)); // Clear color, stencil, tag
     dl(FT810_CLEAR_COLOR_RGB(0x00, 0x00, 0x00));
-    dl(FT810_CLEAR(1,0,0));  // Clear color
+    dl(FT810_CLEAR(1, 0, 0)); // Clear color
 
-    dl(FT810_BITMAP_HANDLE(0)) ;
-    dl(FT810_BITMAP_LAYOUT(PALETTED8, SCREENWIDTH, SCREENHEIGHT)) ;
-    int16_t trans_a = (int16_t)(256/2.0);
-    int16_t trans_b = (int16_t)(256/2.4);
+    dl(FT810_BITMAP_HANDLE(0));
+    dl(FT810_BITMAP_LAYOUT(PALETTED8, SCREENWIDTH, SCREENHEIGHT));
+    int16_t trans_a = (int16_t)(256 / 2.0);
+    int16_t trans_b = (int16_t)(256 / 2.4);
     dl(FT810_BITMAP_TRANSFORM_A(trans_a));
     dl(FT810_BITMAP_TRANSFORM_E(trans_b));
-    dl(FT810_BITMAP_SIZE(NEAREST, BORDER, BORDER, 640&0x1FF, 480));
-    dl(FT810_BITMAP_SIZE_H(640>>9, 0));
-    dl(FT810_BITMAP_SOURCE(display_loc)) ;
+    dl(FT810_BITMAP_SIZE(NEAREST, BORDER, BORDER, 640 & 0x1FF, 480));
+    dl(FT810_BITMAP_SIZE_H(640 >> 9, 0));
+    dl(FT810_BITMAP_SOURCE(display_loc));
 
     dl(FT810_COLOR_RGB(0xFF, 0xFF, 0xFF));
 
     dl(FT810_BEGIN(BITMAPS));
     {
-        dl(FT810_VERTEX_TRANSLATE_X(80*16));
+        dl(FT810_VERTEX_TRANSLATE_X(80 * 16));
         // dl(FT810_VERTEX_TRANSLATE_Y(0*16));
 
         dl(FT810_BLEND_FUNC(ONE, ZERO));
 
-        dl(FT810_COLOR_MASK(0,0,0,1));
-        dl(FT810_PALETTE_SOURCE(pal_loc+3));
+        dl(FT810_COLOR_MASK(0, 0, 0, 1));
+        dl(FT810_PALETTE_SOURCE(pal_loc + 3));
         dl(FT810_VERTEX2II(0, 0, 0, 0));
 
         dl(FT810_BLEND_FUNC(DST_ALPHA, ONE_MINUS_DST_ALPHA));
-        dl(FT810_COLOR_MASK(1,0,0,0));
+        dl(FT810_COLOR_MASK(1, 0, 0, 0));
         dl(FT810_PALETTE_SOURCE(pal_loc));
         dl(FT810_VERTEX2II(0, 0, 0, 0));
 
-        dl(FT810_COLOR_MASK(0,1,0,0));
-        dl(FT810_PALETTE_SOURCE(pal_loc+1));
+        dl(FT810_COLOR_MASK(0, 1, 0, 0));
+        dl(FT810_PALETTE_SOURCE(pal_loc + 1));
         dl(FT810_VERTEX2II(0, 0, 0, 0));
 
-        dl(FT810_COLOR_MASK(0,0,1,0));
-        dl(FT810_PALETTE_SOURCE(pal_loc+2));
+        dl(FT810_COLOR_MASK(0, 0, 1, 0));
+        dl(FT810_PALETTE_SOURCE(pal_loc + 2));
         dl(FT810_VERTEX2II(0, 0, 0, 0));
     }
     dl(FT810_END());
@@ -304,9 +296,9 @@ void I_WriteDisplayList(uint32_t pal_loc, uint32_t display_loc)
 //
 // I_FinishUpdate
 //
-void I_FinishUpdate (void)
+void I_FinishUpdate(void)
 {
-    printf("I_FinishUpdate#################################\n");
+
     static int lasttic;
     int tics;
     int i;
@@ -317,12 +309,13 @@ void I_FinishUpdate (void)
         i = I_GetTime();
         tics = i - lasttic;
         lasttic = i;
-        if (tics > 20) tics = 20;
+        if (tics > 20)
+            tics = 20;
 
-        for (i=0 ; i<tics*4 ; i+=4)
-            I_VideoBuffer[ (SCREENHEIGHT-1)*SCREENWIDTH + i] = 0xff;
-        for ( ; i<20*4 ; i+=4)
-            I_VideoBuffer[ (SCREENHEIGHT-1)*SCREENWIDTH + i] = 0x0;
+        for (i = 0; i < tics * 4; i += 4)
+            I_VideoBuffer[(SCREENHEIGHT - 1) * SCREENWIDTH + i] = 0xff;
+        for (; i < 20 * 4; i += 4)
+            I_VideoBuffer[(SCREENHEIGHT - 1) * SCREENWIDTH + i] = 0x0;
     }
 
     // Draw disk icon before blit, if necessary.
@@ -334,46 +327,45 @@ void I_FinishUpdate (void)
     // Instruct display to start drawing previous frame
     I_WriteDisplayList(display_palette_locs[current_dl], display_vbuffer_locs[current_dl]);
 
-    current_dl = (current_dl+1)%3;
+    current_dl = (current_dl + 1) % 3;
 
     // Do complete palette data transfer
     N_display_spi_wr(display_palette_locs[current_dl], DISPLAY_PALETTE_SIZE, display_pal);
     N_display_spi_transfer_finish();
 
     // Start frame buffer transfer
-    N_display_spi_wr(display_vbuffer_locs[current_dl], SCREENWIDTH*SCREENHEIGHT, (uint8_t*)I_VideoBuffer);
+    // N_display_spi_wr(display_vbuffer_locs[current_dl], SCREENWIDTH * SCREENHEIGHT, (uint8_t *)I_VideoBuffer);
 
     // Ground-station prototype: mirror every Nth frame out over the frame
     // UART (see n_frame_uart.h). Skipping frames keeps this from competing
     // too much with the display SPI transfer above.
-#define FRAME_UART_SKIP 6
-    {
-        static int frame_uart_counter = 0;
-        if (++frame_uart_counter >= FRAME_UART_SKIP)
-        {
-            frame_uart_counter = 0;
-            N_frame_spi_send_frame((uint8_t*)I_VideoBuffer, SCREENWIDTH, SCREENHEIGHT, (uint8_t)ST_GetPaletteIndex());
-        }
-    }
+    
+// #define FRAME_UART_SKIP 6
+    // {
+    //     static int frame_uart_counter = 0;
+    //     if (++frame_uart_counter >= FRAME_UART_SKIP)
+    //     {
+    //         frame_uart_counter = 0;
+            N_frame_spi_send_frame((uint8_t *)I_VideoBuffer, SCREENWIDTH, SCREENHEIGHT, (uint8_t)ST_GetPaletteIndex());
+    //     }
+    // }
 
     // Restore background and undo the disk indicator, if it was drawn.
     // NRFD-TODO: V_RestoreDiskBackground();
 }
 
-
 //
 // I_ReadScreen
 //
-void I_ReadScreen (pixel_t* scr)
+void I_ReadScreen(pixel_t *scr)
 {
-    memcpy(scr, I_VideoBuffer, SCREENWIDTH*SCREENHEIGHT*sizeof(*scr));
+    memcpy(scr, I_VideoBuffer, SCREENWIDTH * SCREENHEIGHT * sizeof(*scr));
 }
-
 
 //
 // I_SetPalette
 //
-void I_SetPalette (byte *doompalette)
+void I_SetPalette(byte *doompalette)
 {
     int i;
     // printf("I_SetPalette %X\n", (unsigned int)(doompalette));
@@ -381,7 +373,7 @@ void I_SetPalette (byte *doompalette)
     // Convert Doom palette to FT810 palette
 
     // TODO: Do conversion right before transferring to save memory?
-    for (i=0; i<256; ++i)
+    for (i = 0; i < 256; ++i)
     {
         // Zero out the bottom two bits of each channel - the PC VGA
         // controller only supports 6 bits of accuracy.
@@ -389,11 +381,10 @@ void I_SetPalette (byte *doompalette)
         uint8_t r = gammatable[usegamma][*doompalette++] & ~3;
         uint8_t g = gammatable[usegamma][*doompalette++] & ~3;
         uint8_t b = gammatable[usegamma][*doompalette++] & ~3;
-        display_pal[i*4+0] = r;
-        display_pal[i*4+1] = g;
-        display_pal[i*4+2] = b;
-        display_pal[i*4+3] = 0xFF;
-
+        display_pal[i * 4 + 0] = r;
+        display_pal[i * 4 + 1] = g;
+        display_pal[i * 4 + 2] = b;
+        display_pal[i * 4 + 3] = 0xFF;
     }
 }
 
@@ -430,7 +421,7 @@ int I_GetPaletteIndex(int r, int g, int b)
 
     */
 
-// 
+//
 // Set the window title
 //
 
@@ -438,7 +429,6 @@ void I_SetWindowTitle(char *title)
 {
     /* NRFD-EXCLUDE */
 }
-
 
 void I_GraphicsCheckCommandLine(void)
 {
@@ -455,7 +445,7 @@ void I_GraphicsCheckCommandLine(void)
     // noblit = M_CheckParm ("-noblit");
 
     // //!
-    // // @category video 
+    // // @category video
     // //
     // // Don't grab the mouse when running in windowed mode.
     // //
@@ -463,15 +453,13 @@ void I_GraphicsCheckCommandLine(void)
     // nograbmouse_override = M_ParmExists("-nograbmouse");
 
     //!
-    // @category video 
+    // @category video
     //
     // Disable the mouse.
     //
     // NRFD-EXCLUDE
     // nomouse = M_CheckParm("-nomouse") > 0;
 }
-
-
 
 void I_InitGraphics(void)
 {
@@ -480,9 +468,9 @@ void I_InitGraphics(void)
     display_palette_locs[0] = N_display_ram_alloc(DISPLAY_PALETTE_SIZE);
     display_palette_locs[1] = N_display_ram_alloc(DISPLAY_PALETTE_SIZE);
     display_palette_locs[2] = N_display_ram_alloc(DISPLAY_PALETTE_SIZE);
-    display_vbuffer_locs[0] = N_display_ram_alloc(SCREENWIDTH*SCREENHEIGHT);
-    display_vbuffer_locs[1] = N_display_ram_alloc(SCREENWIDTH*SCREENHEIGHT);
-    display_vbuffer_locs[2] = N_display_ram_alloc(SCREENWIDTH*SCREENHEIGHT);
+    display_vbuffer_locs[0] = N_display_ram_alloc(SCREENWIDTH * SCREENHEIGHT);
+    display_vbuffer_locs[1] = N_display_ram_alloc(SCREENWIDTH * SCREENHEIGHT);
+    display_vbuffer_locs[2] = N_display_ram_alloc(SCREENWIDTH * SCREENHEIGHT);
 
     current_dl = 1;
 
@@ -525,11 +513,13 @@ void I_ClearVideoBuffer(void)
     // N_display_spi_transfer_finish();
 
     // Swap buffers
-    if (I_VideoBuffer == I_VideoBuffers[0]) {
+    if (I_VideoBuffer == I_VideoBuffers[0])
+    {
         I_VideoBuffer = I_VideoBuffers[1];
         I_VideoBackBuffer = I_VideoBuffers[0];
     }
-    else {
+    else
+    {
         I_VideoBuffer = I_VideoBuffers[0];
         I_VideoBackBuffer = I_VideoBuffers[1];
     }

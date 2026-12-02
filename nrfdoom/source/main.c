@@ -145,8 +145,7 @@ int main(void)
     printf("---------------------------------\n");
     printf("Boot: frame stream SPI ready\n");
     N_frame_spi_init();
-    N_frame_spi_send_frame((uint8_t*)"Hello World", 11, 1, 0);
-   
+    
     NRF_CACHE_S->ENABLE = 1;
 
     printf("Boot: waking network core\n");
