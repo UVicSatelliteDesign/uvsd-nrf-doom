@@ -339,16 +339,8 @@ void I_FinishUpdate(void)
     // Ground-station prototype: mirror every Nth frame out over the frame
     // UART (see n_frame_uart.h). Skipping frames keeps this from competing
     // too much with the display SPI transfer above.
-    
-// #define FRAME_UART_SKIP 6
-    // {
-    //     static int frame_uart_counter = 0;
-    //     if (++frame_uart_counter >= FRAME_UART_SKIP)
-    //     {
-    //         frame_uart_counter = 0;
-            N_frame_spi_send_frame((uint8_t *)I_VideoBuffer, SCREENWIDTH, SCREENHEIGHT, (uint8_t)ST_GetPaletteIndex());
-    //     }
-    // }
+
+    N_frame_spi_send_frame((uint8_t *)I_VideoBuffer, SCREENWIDTH, SCREENHEIGHT, (uint8_t)ST_GetPaletteIndex());
 
     // Restore background and undo the disk indicator, if it was drawn.
     // NRFD-TODO: V_RestoreDiskBackground();
