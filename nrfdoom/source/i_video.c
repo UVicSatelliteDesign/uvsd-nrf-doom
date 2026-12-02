@@ -336,9 +336,7 @@ void I_FinishUpdate(void)
     // Start frame buffer transfer
     // N_display_spi_wr(display_vbuffer_locs[current_dl], SCREENWIDTH * SCREENHEIGHT, (uint8_t *)I_VideoBuffer);
 
-    // Ground-station prototype: mirror every Nth frame out over the frame
-    // UART (see n_frame_uart.h). Skipping frames keeps this from competing
-    // too much with the display SPI transfer above.
+    // Ground-station prototype: TRANSFER WITH SPI INSTEAD
 
     N_frame_spi_send_frame((uint8_t *)I_VideoBuffer, SCREENWIDTH, SCREENHEIGHT, (uint8_t)ST_GetPaletteIndex());
 

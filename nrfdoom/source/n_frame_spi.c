@@ -140,7 +140,7 @@ void N_frame_spi_init(void)
         SPI_SCK,
         SPI_MOSI,
         SPI_MISO,
-        NRFX_SPIM_PIN_NOT_USED // Do NOT let driver pulse CS on every 32-byte chunk
+        NRFX_SPIM_PIN_NOT_USED
     );
 
     spim_config.frequency = NRF_SPIM_FREQ_1M;
@@ -191,6 +191,5 @@ void N_frame_spi_send_frame(const uint8_t *pixels, size_t w, size_t h, uint8_t p
     spi_flush_tx();
 
     // 6. Deassert CS HIGH now that the entire frame is done
-   
     nrf_gpio_pin_set(SPI_CS);
 }
