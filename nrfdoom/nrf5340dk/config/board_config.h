@@ -18,7 +18,12 @@
 // #define UART0_TX_PIN NRF_GPIO_PIN_MAP(0, 10)
 
 // Display
-#define NRF_DISPLAY_SPIM   NRF_SPIM4_S
+#define NRF_DISPLAY_SPIM   NRF_SPIM4_S 
+
+
+#define NRF_FRAME_SPIM   NRF_SPIM2_S
+
+ 
 #define NRF_DISPLAY_GPIOTE NRF_GPIOTE0_S
 
 #define NRF_DOOM_TIMER NRF_TIMER0_S
@@ -49,10 +54,13 @@
 #define SDC_MISO_PIN    NRF_GPIO_PIN_MAP(1, 15)
 #define SDC_CS_PIN      NRF_GPIO_PIN_MAP(1, 12)
 
-#define DISPLAY_PIN_SCK  NRF_GPIO_PIN_MAP(0, 6)
-#define DISPLAY_PIN_MISO NRF_GPIO_PIN_MAP(0, 5)
-#define DISPLAY_PIN_MOSI NRF_GPIO_PIN_MAP(0, 25)
-#define DISPLAY_PIN_CS_N NRF_GPIO_PIN_MAP(0, 7)
+
+// Changed the DISPLAY PINS to not interfere with the n_frame_spi.c/h 
+// Transfer 0f frame data so syncing works correctly.
+#define DISPLAY_PIN_SCK  NRF_GPIO_PIN_MAP(0, 1)
+#define DISPLAY_PIN_MISO NRF_GPIO_PIN_MAP(0, 2)
+#define DISPLAY_PIN_MOSI NRF_GPIO_PIN_MAP(0, 3)
+#define DISPLAY_PIN_CS_N NRF_GPIO_PIN_MAP(0, 4)
 #define DISPLAY_PIN_PD_N 26
 
 // #define MAX98357

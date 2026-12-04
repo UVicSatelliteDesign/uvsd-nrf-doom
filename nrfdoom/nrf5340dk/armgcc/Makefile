@@ -11,15 +11,14 @@ $(OUTPUT_DIRECTORY)/doom_nrf53p3.out: \
 
 SRC_FILES =
 INC_FOLDERS =
-
+#$(PROJ_DIR)/n_spi.c 
 # Source files common to all targets
 SRC_FILES += \
 	$(PROJ_DIR)/main.c \
 	$(PROJ_DIR)/retarget.c \
 	$(PROJ_DIR)/ring_buffer.c \
-	$(PROJ_DIR)/n_spi.c \
 	$(PROJ_DIR)/n_uart.c \
-	$(PROJ_DIR)/n_frame_uart.c \
+	$(PROJ_DIR)/n_frame_spi.c \
 	$(PROJ_DIR)/n_qspi.c \
 	$(PROJ_DIR)/n_fs.c \
 	$(PROJ_DIR)/n_mem.c \
@@ -111,6 +110,7 @@ SRC_FILES += \
 	$(SDK_ROOT)/modules/nrfx/drivers/src/nrfx_spim.c \
 	$(SDK_ROOT)/modules/nrfx/drivers/src/nrfx_clock.c \
 	$(SDK_ROOT)/integration/nrfx/legacy/nrf_drv_spi.c \
+	$(SDK_ROOT)/modules/nrfx/drivers/src/nrfx_spis.c \
 	$(SDK_ROOT)/components/libraries/block_dev/sdc/nrf_block_dev_sdc.c \
 	$(SDK_ROOT)/components/libraries/sdcard/app_sdcard.c \
 	$(SDK_ROOT)/external/fatfs/port/diskio_blkdev.c \

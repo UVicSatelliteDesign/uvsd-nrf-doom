@@ -131,15 +131,15 @@
 #define NRFX_SPIM_ENABLED 1
 #define NRFX_SPIM0_ENABLED 1
 #define NRFX_SPIM1_ENABLED 0
-#define NRFX_SPIM2_ENABLED 0
+#define NRFX_SPIM2_ENABLED 1
 #define NRFX_SPIM3_ENABLED 0
 
 
 // <e> NRFX_SPIS_ENABLED - nrfx_spis - SPIS peripheral driver
 //==========================================================
 #define NRFX_SPIS_ENABLED 1
-#define NRFX_SPIS0_ENABLED 1
-#define NRFX_SPIS1_ENABLED 0
+#define NRFX_SPIS0_ENABLED 0
+#define NRFX_SPIS1_ENABLED 1
 #define NRFX_SPIS2_ENABLED 0
 #define NRFX_SPIS3_ENABLED 0
 
