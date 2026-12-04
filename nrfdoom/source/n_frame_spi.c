@@ -26,7 +26,7 @@ static volatile bool spim_xfer_done; /**< Flag used to indicate that SPIM instan
 void spi_test_send(void);
 static const nrfx_spim_t spi = NRFX_SPIM_INSTANCE(2);
 
-#define SPI_CHUNK 32
+#define SPI_CHUNK 64
 static uint8_t m_chunk[SPI_CHUNK];
 
 static void spi_flush_tx(void)
@@ -51,7 +51,7 @@ static void spi_flush_tx(void)
         {
             __WFE();
         }
-        NRFX_DELAY_US(50); // give slave time to re-arm
+     // give slave time to re-arm
     }
 }
 
@@ -143,7 +143,7 @@ void N_frame_spi_init(void)
         NRFX_SPIM_PIN_NOT_USED
     );
 
-    spim_config.frequency = NRF_SPIM_FREQ_1M;
+    spim_config.frequency = NRF_SPIM_FREQ_8M;
     spim_config.mode = NRF_SPIM_MODE_1;
     spim_config.bit_order = NRF_SPIM_BIT_ORDER_MSB_FIRST;
     spim_config.orc = 0xFF;
